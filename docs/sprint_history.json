@@ -1,0 +1,44 @@
+{
+  "team": [
+    { "id": "emp_01", "name": "Priya", "role": "Backend Engineer", "skills": ["Python", "FastAPI", "PostgreSQL", "REST APIs"], "velocity": "+20% faster on FastAPI modules" },
+    { "id": "emp_02", "name": "Rahul", "role": "Frontend Engineer", "skills": ["React", "Tailwind CSS", "Vite", "State Management"], "velocity": "Standard, occasional medical leave risk" },
+    { "id": "emp_03", "name": "Aarav", "role": "Full-Stack Engineer", "skills": ["React", "Node.js", "API Integration"], "velocity": "Strong at integration and backup coverage" },
+    { "id": "emp_04", "name": "Sneha", "role": "AI/ML Engineer", "skills": ["Python", "LLM APIs", "Groq", "Prompt Engineering"], "velocity": "Fast prototyping" },
+    { "id": "emp_05", "name": "Karthik", "role": "DevOps & QA", "skills": ["Docker", "CI/CD", "Testing", "Monitoring"], "velocity": "Reliable under tight deadlines" },
+    { "id": "emp_06", "name": "Ananya", "role": "UI/UX & Frontend", "skills": ["React", "Tailwind CSS", "Data Visualization"], "velocity": "Strong at dashboards and charts" }
+  ],
+  "past_sprints": [
+    {
+      "sprint_id": "Sprint 1",
+      "project": "Customer Portal MVP",
+      "events": [
+        "Generic baseline plan created with 0 buffer days.",
+        "Priya completed FastAPI authentication endpoints 20% faster than estimated."
+      ]
+    },
+    {
+      "sprint_id": "Sprint 2",
+      "project": "Inventory Dashboard",
+      "events": [
+        "Rahul took sudden medical leave on Day 3; React-Backend API integration was delayed by 2 days.",
+        "Aarav stepped in to cover Rahul's remaining frontend tasks and earned +15 sprint bonus points."
+      ]
+    },
+    {
+      "sprint_id": "Sprint 3",
+      "project": "Analytics Reporting v2",
+      "events": [
+        "Rahul took sick leave again mid-sprint during the integration phase, causing another 2-day bottleneck.",
+        "Priya finished the FastAPI aggregation layer 1 day early and paired with Aarav to stabilize the API contract."
+      ]
+    },
+    {
+      "sprint_id": "Sprint 4",
+      "project": "Remote Field Sync Tool",
+      "events": [
+        "Karthik worked from a low-bandwidth location; 160-character SMS meeting summary kept him aligned.",
+        "Karthik replied via offline SMS: 'Docker deployment config pushed, staging verified.'"
+      ]
+    }
+  ]
+}
