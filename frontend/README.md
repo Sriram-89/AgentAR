@@ -5,7 +5,7 @@
 npm install
 npm run dev
 ```
-Open http://localhost:5173/
+Open http://localhost:5174/
 
 ## Connecting to the Live FastAPI Backend
 In `src/api/arthikaApi.js`, set:
