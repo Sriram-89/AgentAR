@@ -1,18 +1,51 @@
 import React from 'react';
-import { Brain } from 'lucide-react';
+import { Activity, CheckCircle2 } from 'lucide-react';
+import MemoryVisualizer from './MemoryVisualizer';
 
-export default function MemoryBrainView({ activityFeed }) {
+export default function MemoryBrainView({ activityFeed = [] }) {
   return (
-    <div className="bg-white p-8 rounded-xl border border-dashed border-indigo-300 text-center space-y-3">
-      <Brain className="w-10 h-10 text-indigo-600 mx-auto" />
-      <h2 className="text-xl font-bold text-slate-900">
-        Tab 3: Hindsight Memory Brain (Person 5 Module)
-      </h2>
-      <p className="text-sm text-slate-600 max-w-lg mx-auto">
-        Person 5 (<code>feat/memory-visualizer</code>) will mount the Sprint 1 vs. Sprint 5
-        comparison toggle and persistent memory stream here. Currently receiving{' '}
-        <strong>{activityFeed.length}</strong> live memory events from App.jsx.
-      </p>
+    <div className="space-y-6">
+      <MemoryVisualizer />
+
+      <section className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Activity className="w-5 h-5 text-indigo-600" />
+            <h3 className="text-base font-bold text-slate-900">
+              Live Session Memory Stream
+            </h3>
+          </div>
+          <span className="text-xs font-medium text-slate-500">
+            {activityFeed.length} {activityFeed.length === 1 ? 'event' : 'events'} captured
+          </span>
+        </div>
+
+        {activityFeed.length === 0 ? (
+          <p className="text-xs text-slate-500">
+            No live events recorded in this session yet. Accept a sprint, trigger
+            auto-leave, or send an offline SMS reply in Employee Workspace.
+          </p>
+        ) : (
+          <div className="space-y-2.5 max-h-[240px] overflow-y-auto pr-1">
+            {activityFeed.map((item) => (
+              <div
+                key={item.id}
+                className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs flex items-start justify-between gap-3"
+              >
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span className="text-slate-800 font-medium leading-relaxed">
+                    {item.message}
+                  </span>
+                </div>
+                <span className="text-[11px] text-slate-400 shrink-0">
+                  {item.time}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }
