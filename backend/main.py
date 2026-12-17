@@ -20,7 +20,8 @@ DEFAULT_CORS_ORIGINS = (
     "http://localhost:5173,"
     "http://127.0.0.1:5173,"
     "http://localhost:5174,"
-    "http://127.0.0.1:5174"
+    "http://127.0.0.1:5174,"
+    "https://agentar-frontend.vercel.app"
 )
 allowed_origins = [
     origin.strip()
@@ -137,7 +138,7 @@ Keep descriptions crisp and demo-ready.
 """
         try:
             completion = groq_client.chat.completions.create(
-                model="qwen/qwen3-32b",
+                model="llama-3.3-70b-versatile",
                 messages=[{"role": "user", "content": prompt}],
                 response_format={"type": "json_object"},
                 temperature=0.3,
