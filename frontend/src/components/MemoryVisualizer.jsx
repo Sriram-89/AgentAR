@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import { API_BASE_URL, apiService } from '../api/arthikaApi';
 import {
   AlertCircle,
   AlertTriangle,
@@ -15,7 +15,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 
-const PLAN_API_URL = 'http://127.0.0.1:8000/api/projects/plan';
+const PLAN_API_URL = `${API_BASE_URL}/projects/plan`;
 const DEFAULT_PROJECT_DESCRIPTION =
   'Build a React and FastAPI real-time order dashboard with API integration.';
 
@@ -133,13 +133,7 @@ export default function MemoryVisualizer() {
     setErrorMessage('');
 
     try {
-      const response = await axios.post(
-        PLAN_API_URL,
-        { project_description: trimmed },
-        { timeout: 30000 }
-      );
-
-      const data = response.data || {};
+      const data = (await apiService.generateProjectPlan(trimmed)) || {};
       if (data.error) {
         setErrorMessage(
           `Backend planner reported an error: ${data.error}${

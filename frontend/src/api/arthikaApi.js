@@ -1,8 +1,8 @@
 import axios from 'axios';
 
-// Flip to false once Person 3 confirms dev backend is running!
+// Flip to false to route Employee/Lead actions to the live FastAPI backend
 export const USE_MOCK_DATA = true;
-const API_BASE_URL = 'http://localhost:8000/api';
+export const API_BASE_URL = 'http://127.0.0.1:8000/api';
 
 export const INITIAL_DEMO_STATE = {
   projectTitle: 'FinTech Payment Gateway v2.0',
@@ -86,24 +86,55 @@ export const INITIAL_DEMO_STATE = {
 export const apiService = {
   resetDemo: async () => {
     if (USE_MOCK_DATA) return JSON.parse(JSON.stringify(INITIAL_DEMO_STATE));
-    const res = await axios.post(`${API_BASE_URL}/seed-demo`);
+    const res = await axios.post(`${API_BASE_URL}/demo/reset`);
+    // Map backend team array cleanly while keeping Person 4 UI state shape intact
+    const fallback = JSON.parse(JSON.stringify(INITIAL_DEMO_STATE));
+    if (Array.isArray(res.data?.team)) {
+      fallback.engineers = res.data.team.map((member, idx) => ({
+        id: member.id,
+        name: member.name,
+        role: member.role,
+        avatar: member.name
+          .split(' ')
+          .map((part) => part[0])
+          .join('')
+          .slice(0, 2)
+          .toUpperCase(),
+        status: member.status === 'on_leave' ? 'Sick Leave' : 'Active',
+        accepted: Boolean(member.accepted),
+        module: member.skills?.join(', ') || `Sprint Module ${idx + 1}`,
+        skillMatch: 92,
+        matchReason: member.velocity || 'Matched from Hindsight sprint history',
+        workload: member.workload_pct ?? 0,
+        bonusPoints: member.bonus_points ?? 0,
+      }));
+    }
+    return fallback;
+  },
+
+  generateProjectPlan: async (projectDescription) => {
+    const res = await axios.post(
+      `${API_BASE_URL}/projects/plan`,
+      { project_description: projectDescription },
+      { timeout: 30000 }
+    );
     return res.data;
   },
 
   acceptSprint: async (employeeId) => {
-    if (USE_MOCK_DATA) return { success: true, employee_id: employeeId };
+    if (USE_MOCK_DATA) return { status: 'accepted', employee_id: employeeId };
     const res = await axios.post(`${API_BASE_URL}/tasks/accept`, { employee_id: employeeId });
     return res.data;
   },
 
-  triggerAutoLeave: async (employeeId, reason = 'Health / Unwell') => {
-    if (USE_MOCK_DATA) return { success: true, employee_id: employeeId, reason };
+  triggerAutoLeave: async (employeeId, reason = 'Medical / Wellness Leave') => {
+    if (USE_MOCK_DATA) return { status: 'rebalanced', employee_id: employeeId, reason };
     const res = await axios.post(`${API_BASE_URL}/leave/trigger`, { employee_id: employeeId, reason });
     return res.data;
   },
 
   sendOfflineSmsReply: async (employeeId, employeeName, replyText) => {
-    if (USE_MOCK_DATA) return { success: true, employee_id: employeeId, reply: replyText };
+    if (USE_MOCK_DATA) return { status: 'synced', employee_id: employeeId, message: replyText };
     const res = await axios.post(`${API_BASE_URL}/offline/reply`, {
       employee_id: employeeId,
       sender: employeeName,
